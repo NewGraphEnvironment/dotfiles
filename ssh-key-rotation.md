@@ -24,10 +24,10 @@ You tunnel to a shared PostgreSQL server. You need to add your new key there whi
 
 ```bash
 # Add new public key to the shared server's authorized_keys
-ssh newgraph@ipaddress "echo '$(cat ~/.ssh/id_ed25519_new.pub)' >> ~/.ssh/authorized_keys"
+ssh <user>@<host> "echo '$(cat ~/.ssh/id_ed25519_new.pub)' >> ~/.ssh/authorized_keys"
 
 # Test the new key works
-ssh -i ~/.ssh/id_ed25519_new newgraph@ipaddress echo "new key works!"
+ssh -i ~/.ssh/id_ed25519_new <user>@<host> echo "new key works!"
 ```
 
 **If the test fails:** Don't proceed - your new key isn't set up correctly on the server.
@@ -80,9 +80,9 @@ rm ~/.ssh/id_rsa ~/.ssh/id_rsa.pub 2>/dev/null
 # Remove old key from shared server
 # Delete old RSA key (keeps ed25519 keys intact)
 
-ssh newgraph@ipaddress "sed -i '/airvine@Allans-MacBook-Pro.local/d' ~/.ssh/authorized_keys"
+ssh <user>@<host> "sed -i '/<old_key_comment>/d' ~/.ssh/authorized_keys"
 
-# Or manually edit: ssh newgraph@ipaddress "nano ~/.ssh/authorized_keys"
+# Or manually edit: ssh <user>@<host> "nano ~/.ssh/authorized_keys"
 
 # Delete this checklist
 rm ~/Projects/repo/sandbox-runtime-testing/SSH-KEY-ROTATION-TODO.md
@@ -96,8 +96,8 @@ rm ~/Projects/repo/sandbox-runtime-testing/SSH-KEY-ROTATION-TODO.md
 - Try: `ssh-add ~/.ssh/id_ed25519_new`
 
 **Can't connect to shared server:**
-- Make sure you're testing with the new key: `ssh -i ~/.ssh/id_ed25519_new newgraph@ipaddress`
-- Check the key was appended correctly: `ssh newgraph@ipaddress "cat ~/.ssh/authorized_keys"`
+- Make sure you're testing with the new key: `ssh -i ~/.ssh/id_ed25519_new <user>@<host>`
+- Check the key was appended correctly: `ssh <user>@<host> "cat ~/.ssh/authorized_keys"`
 
 **"Can't find the SSH settings" on a service:**
 - Google: "[service name] add ssh key"
